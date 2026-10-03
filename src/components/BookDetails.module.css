@@ -1,0 +1,44 @@
+.details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.title {
+  margin: 0;
+}
+.meta {
+  margin: 0;
+  color: var(--muted);
+}
+.badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.specs {
+  width: 100%;
+  margin: 8px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+.specs dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.specs dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+.rating {
+  color: #f59e0b;
+  letter-spacing: 2px;
+}
+.price {
+  font-weight: 700;
+}
