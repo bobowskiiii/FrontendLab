@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getCoverUrl, getPostWithAuthor, getPosts } from "@/lib/api";
 import Comments, { CommentsSkeleton } from "@/components/Comments";
+import FavoriteButton from "@/components/FavoriteButton";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -55,6 +56,7 @@ export default async function PostPage({ params }: Props) {
       <p className="muted">
         {post.author.name} · {post.author.company.name}
       </p>
+      <FavoriteButton postId={post.id} />
       <Image
         src={getCoverUrl(post.id)}
         width={800}

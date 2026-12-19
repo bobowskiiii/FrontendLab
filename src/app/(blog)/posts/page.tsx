@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getPostsWithAuthors } from "@/lib/api";
 import PostGrid, { PostGridSkeleton } from "@/components/PostGrid";
+import PostSearch from "@/components/PostSearch";
 
 export const metadata: Metadata = {
   title: "Wpisy",
@@ -34,6 +35,9 @@ export default async function PostsPage({ searchParams }: Props) {
   return (
     <>
       <h1>Wpisy</h1>
+      <Suspense>
+        <PostSearch />
+      </Suspense>
       <Suspense key={`${q ?? ""}-${author ?? ""}`} fallback={<PostGridSkeleton />}>
         <PostResults author={author} q={q} />
       </Suspense>
