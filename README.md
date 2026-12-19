@@ -17,10 +17,10 @@ npm run dev
 
 Wpływ na JS: kod komponentów klienckich (i ich zależności) trafia do paczki JavaScript wysyłanej do przeglądarki i jest tam hydratowany. Kod komponentów serwerowych nie trafia do przeglądarki wcale – przeglądarka dostaje tylko gotowy HTML. Dlatego `"use client"` stosujemy tylko tam, gdzie to konieczne (Navbar), a resztę (Footer, strony, karty) zostawiamy na serwerze, co zmniejsza ilość JS.
 
-## Lab 6 – Pytanie: dlaczego localStorage czytamy w useEffect, a nie w inicjalizatorze useState?
+## Lab 6 – localStorage w useEffect
 
-Komponent kliencki jest najpierw renderowany na serwerze, gdzie nie ma `localStorage`, więc serwer zawsze wygeneruje stan „nie w ulubionych”. Gdyby inicjalizator `useState` czytał `localStorage` w przeglądarce, pierwszy render klienta różniłby się od HTML-a z serwera i React zgłosiłby błąd hydratacji. `useEffect` uruchamia się dopiero po hydratacji, więc pierwszy render jest identyczny na serwerze i kliencie, a stan z `localStorage` ustawiamy chwilę później.
+Na serwerze nie ma `localStorage`, więc serwer zawsze renderuje przycisk jako „nie w ulubionych”. Odczyt w `useState` sprawiłby, że pierwszy render w przeglądarce różniłby się od serwera i pojawiłby się błąd hydratacji. `useEffect` działa dopiero po hydratacji, więc tego problemu nie ma.
 
-## Lab 6 – Zadanie 6: eksperymenty z cache
+## Lab 6 – cache
 
-Przy `revalidate: 60` w `getComments` trasa `/posts/[id]` była oznaczona `●` (SSG – 12 wpisów wygenerowanych podczas budowania, odświeżanych co minutę), a po zmianie na `revalidate: 0` (`no-store`) zmieniła się na `ƒ` (renderowana na żądanie przy każdym wejściu). Statyczność daje szybkie odpowiedzi z gotowego HTML-a i mniejsze obciążenie serwera i API, kosztem danych nieaktualnych przez czas `revalidate`. Dynamiczność daje zawsze świeże dane, ale każde wejście oznacza render i zapytania do API. `no-store` wybrałbym dla danych, które muszą być zawsze aktualne lub zależą od użytkownika – np. koszyk, stan konta, powiadomienia, ceny czy dostępność w czasie rzeczywistym.
+Z `revalidate: 60` trasa `/posts/[id]` ma symbol `●` (SSG), a z `revalidate: 0` – `ƒ` (dynamiczna). Statyczność daje szybkie strony i mniej zapytań do API, a dynamiczność zawsze świeże dane. `no-store` wybrałbym dla danych, które muszą być zawsze aktualne, np. koszyka albo powiadomień.
