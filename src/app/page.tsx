@@ -1,13 +1,26 @@
+import Link from "next/link";
 import { getAllPosts } from "@/lib/posts";
+import PostGrid from "@/components/PostGrid";
 
-// TODO (Zadanie 1): zamień tę stronę na hero + 3 najnowsze wpisy (komponent <PostGrid />)
 export default async function HomePage() {
-  const posts = await getAllPosts();
+  const latest = (await getAllPosts()).slice(0, 3);
 
   return (
     <>
-      <h1>Blogownik</h1>
-      <p>Liczba wpisów: {posts.length}</p>
+      <section style={{ padding: "48px 0 32px" }}>
+        <h1 style={{ fontSize: "2.5rem", margin: "0 0 8px" }}>Blogownik</h1>
+        <p className="muted" style={{ fontSize: "1.1rem", margin: "0 0 20px" }}>
+          Blog o frontendzie: React, Next.js i TypeScript.
+        </p>
+        <Link href="/posts" className="btn btn-primary">
+          Zobacz wszystkie wpisy
+        </Link>
+      </section>
+
+      <section>
+        <h2>Najnowsze wpisy</h2>
+        <PostGrid posts={latest} />
+      </section>
     </>
   );
 }
