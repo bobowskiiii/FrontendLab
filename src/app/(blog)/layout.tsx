@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getAllTags } from "@/lib/posts";
 
 export default async function BlogLayout({ children }: { children: React.ReactNode }) {
@@ -10,9 +11,9 @@ export default async function BlogLayout({ children }: { children: React.ReactNo
         <h2 style={{ fontSize: "1rem", marginTop: 0 }}>Tagi</h2>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
           {tags.map((tag) => (
-            <span key={tag} className="tag">
+            <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`} className="tag">
               {tag}
-            </span>
+            </Link>
           ))}
         </div>
       </aside>
