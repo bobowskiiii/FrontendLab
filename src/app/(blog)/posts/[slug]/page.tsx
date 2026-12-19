@@ -19,6 +19,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PostPage({ params }: Props) {
   const { slug } = await params;
+
+  if (slug === "test-error") throw new Error("Testowy błąd");
+
   const post = await getPostBySlug(slug);
 
   if (!post) {
