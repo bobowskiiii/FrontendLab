@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { getPostsWithAuthors } from "@/lib/api";
-import PostGrid from "@/components/PostGrid";
+import PostGrid, { PostGridSkeleton } from "@/components/PostGrid";
 
 export const metadata: Metadata = {
   title: "Wpisy",
@@ -10,8 +11,7 @@ type Props = {
   searchParams: Promise<{ author?: string; q?: string }>;
 };
 
-export default async function PostsPage({ searchParams }: Props) {
-  const { author, q } = await searchParams;
+async function PostResults({ author, q }: { author?: string; q?: string }) {
   const query = q?.trim().toLowerCase() ?? "";
 
   const posts = (await getPostsWithAuthors()).filter(
@@ -22,9 +22,21 @@ export default async function PostsPage({ searchParams }: Props) {
 
   return (
     <>
-      <h1>Wpisy</h1>
       <p className="muted">Liczba wyników: {posts.length}</p>
       <PostGrid posts={posts} />
+    </>
+  );
+}
+
+export default async function PostsPage({ searchParams }: Props) {
+  const { author, q } = await searchParams;
+
+  return (
+    <>
+      <h1>Wpisy</h1>
+      <Suspense key={`${q ?? ""}-${author ?? ""}`} fallback={<PostGridSkeleton />}>
+        <PostResults author={author} q={q} />
+      </Suspense>
     </>
   );
 }

@@ -14,3 +14,7 @@ export default function PostGrid({ posts }: PostGridProps) {
     </div>
   );
 }
+
+export function PostGridSkeleton() {
+  return <p className="muted">Ładowanie wpisów…</p>;
+}

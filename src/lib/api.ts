@@ -6,6 +6,10 @@ export type ApiComment = { postId: number; id: number; name: string; email: stri
 export type PostWithAuthor = ApiPost & { author: ApiUser };
 
 async function fetchJson<T>(path: string, revalidate = 3600): Promise<T> {
+  const delay = Number(process.env.DEMO_DELAY_MS ?? 0);
+  if (delay > 0) {
+    await new Promise((resolve) => setTimeout(resolve, delay));
+  }
   const res = await fetch(API_URL + path, { next: { revalidate } });
   if (!res.ok) {
     throw new Error(`Błąd API ${res.status}: ${path}`);
