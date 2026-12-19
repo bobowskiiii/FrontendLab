@@ -16,6 +16,7 @@ export default function PostSearch() {
 
       if (q === (params.get("q") ?? "")) return;
 
+      params.delete("page");
       if (q) {
         params.set("q", q);
       } else {
