@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { getAllPosts } from "@/lib/posts";
+import { getPostsWithAuthors } from "@/lib/api";
 import PostGrid from "@/components/PostGrid";
 
 export default async function HomePage() {
-  const latest = (await getAllPosts()).slice(0, 3);
+  const latest = (await getPostsWithAuthors()).sort((a, b) => b.id - a.id).slice(0, 3);
 
   return (
     <>

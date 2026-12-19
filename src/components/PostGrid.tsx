@@ -1,15 +1,15 @@
-import type { Post } from "@/lib/posts";
+import type { PostWithAuthor } from "@/lib/api";
 import PostCard from "./PostCard";
 
 type PostGridProps = {
-  posts: Post[];
+  posts: PostWithAuthor[];
 };
 
 export default function PostGrid({ posts }: PostGridProps) {
   return (
     <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))" }}>
       {posts.map((post) => (
-        <PostCard key={post.slug} post={post} />
+        <PostCard key={post.id} post={post} />
       ))}
     </div>
   );

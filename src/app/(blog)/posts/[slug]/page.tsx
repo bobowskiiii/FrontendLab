@@ -2,19 +2,19 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCoverUrl, getPostBySlug } from "@/lib/posts";
+import { getCoverUrl, getPostWithAuthor } from "@/lib/api";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const post = await getPostWithAuthor(Number(slug));
 
   if (!post) {
     return { title: "Nie znaleziono wpisu" };
   }
 
-  return { title: post.title, description: post.excerpt };
+  return { title: post.title, description: post.body.slice(0, 100) };
 }
 
 export default async function PostPage({ params }: Props) {
@@ -22,7 +22,7 @@ export default async function PostPage({ params }: Props) {
 
   if (slug === "test-error") throw new Error("Testowy błąd");
 
-  const post = await getPostBySlug(slug);
+  const post = await getPostWithAuthor(Number(slug));
 
   if (!post) {
     notFound();
@@ -32,11 +32,9 @@ export default async function PostPage({ params }: Props) {
     <article>
       <Link href="/posts">← Wszystkie wpisy</Link>
       <h1>{post.title}</h1>
-      <p className="muted">
-        {post.author} · <time dateTime={post.date}>{post.date}</time>
-      </p>
+      <p className="muted">{post.author.name}</p>
       <Image
-        src={getCoverUrl(post.slug)}
+        src={getCoverUrl(post.id)}
         width={800}
         height={400}
         alt=""
@@ -44,9 +42,7 @@ export default async function PostPage({ params }: Props) {
         sizes="(max-width: 960px) 100vw, 700px"
         style={{ width: "100%", height: "auto", borderRadius: 12 }}
       />
-      {post.content.map((paragraph, i) => (
-        <p key={i}>{paragraph}</p>
-      ))}
+      <p>{post.body}</p>
     </article>
   );
 }

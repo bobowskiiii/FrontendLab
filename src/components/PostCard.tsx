@@ -1,17 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getCoverUrl, type Post } from "@/lib/posts";
+import { getCoverUrl, type PostWithAuthor } from "@/lib/api";
 import styles from "./PostCard.module.css";
 
 type PostCardProps = {
-  post: Post;
+  post: PostWithAuthor;
 };
 
 export default function PostCard({ post }: PostCardProps) {
+  const excerpt = post.body.length > 100 ? `${post.body.slice(0, 100)}…` : post.body;
+
   return (
     <article className={styles.card}>
       <Image
-        src={getCoverUrl(post.slug)}
+        src={getCoverUrl(post.id)}
         width={800}
         height={400}
         alt=""
@@ -19,20 +21,11 @@ export default function PostCard({ post }: PostCardProps) {
         className={styles.image}
       />
       <div className={styles.body}>
-        <div className={styles.tags}>
-          {post.tags.map((tag) => (
-            <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`} className="tag">
-              {tag}
-            </Link>
-          ))}
-        </div>
         <h2 className={styles.title}>
-          <Link href={`/posts/${post.slug}`}>{post.title}</Link>
+          <Link href={`/posts/${post.id}`}>{post.title}</Link>
         </h2>
-        <p className="muted">{post.excerpt}</p>
-        <p className={styles.meta}>
-          {post.author} · <time dateTime={post.date}>{post.date}</time>
-        </p>
+        <p className="muted">{excerpt}</p>
+        <p className={styles.meta}>{post.author.name}</p>
       </div>
     </article>
   );
